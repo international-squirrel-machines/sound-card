@@ -47,6 +47,8 @@ VID/PID **0x1209 / 0x0016**.
 | LED_ACT | 19 | GP17 | Heartbeat |
 | USB | 16–17 | — | Bring-up |
 
+Bring-up firmware leaves the expansion SPI pins high-impedance. The wired GPIO roles require a separate slave transport before the motherboard can drive audio through `J_EXP`.
+
 ## Related
 
 - [#15](https://github.com/squirelworks/international-squirrel-machines/issues/15) · follow-up [#207](https://github.com/squirelworks/international-squirrel-machines/issues/207)
