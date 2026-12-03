@@ -9,14 +9,15 @@ git -C "$root" rev-parse HEAD > "$artifacts/destination-revision.txt"
 git -C "$source" rev-parse HEAD > "$artifacts/source-revision.txt"
 
 build_firmware() {
-  local project="$1" label="$2"
-  local build="$root/.deps/build-$label"
-  cmake -S "$project/firmware" -B "$build" -G Ninja -DPICO_BOARD=pico \
-    -DCMAKE_C_FLAGS="-ffile-prefix-map=$project=/device" \
-    -DCMAKE_CXX_FLAGS="-ffile-prefix-map=$project=/device"
-  cmake --build "$build" --target ism_sound_card
-  test -s "$build/ism_sound_card.uf2"
-  cp "$build/ism_sound_card.uf2" "$artifacts/$label.uf2"
+  (
+    local project="$1" label="$2" work="$3"
+    trap 'rm -rf -- "$work/source" "$work/build"' EXIT
+    cp -a "$project/firmware" "$work/source"
+    cmake -S "$work/source" -B "$work/build" -G Ninja -DPICO_BOARD=pico
+    cmake --build "$work/build" --target ism_sound_card
+    test -s "$work/build/ism_sound_card.uf2"
+    cp "$work/build/ism_sound_card.uf2" "$artifacts/$label.uf2"
+  )
 }
 
 generate_board() {
@@ -46,8 +47,9 @@ export_shell() {
 
 case "$1" in
   firmware)
-    build_firmware "$source/sound-card" source
-    build_firmware "$root" destination
+    firmware_work="$(mktemp -d "$root/.deps/firmware-parity.XXXXXX")"
+    build_firmware "$source/sound-card" source "$firmware_work"
+    build_firmware "$root" destination "$firmware_work"
     sha256sum "$artifacts"/{source,destination}.uf2
     cmp "$artifacts"/{source,destination}.uf2
     ;;
