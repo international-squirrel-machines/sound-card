@@ -58,7 +58,7 @@ case "$1" in
     ln -s "$root/common" "$root/.deps/build-tools/common"
     generate_board "$source/sound-card" "$source/scripts/build_sound_card.py" "$source/scripts" source
     generate_board "$root" "$root/scripts/build_sound_card.py" "$root/.deps/build-tools/scripts" destination
-    /usr/bin/python3 "$root/.github/compare-parity.py" board "$artifacts/source" "$artifacts/destination"
+    PYTHONPATH="$root/.deps/build-tools/scripts" /usr/bin/python3 "$root/.github/compare-parity.py" board "$artifacts/source" "$artifacts/destination"
     ;;
   mechanical)
     export_shell "$source/sound-card" source
