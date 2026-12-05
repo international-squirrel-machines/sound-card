@@ -4,6 +4,8 @@ I2S stereo DAC card for the ISM motherboard `J_EXP` slot. Original International
 
 Generate: `python3 scripts/build_sound_card.py` — **ERC 0 / DRC 0**.
 
+CI pins shared library `03ef129` / build-tools `c3c0c61` with relative `.deps/common`, and checks out `ism-cad-verifier` as `tools/` for cad-verify.
+
 ## Layout
 
 | Block | Notes |
