@@ -1,5 +1,7 @@
 name: device-projects
 
+# Sole path-aware CAD verification after cad-verify collapse (phase d).
+
 on:
   push:
     branches: [main]
