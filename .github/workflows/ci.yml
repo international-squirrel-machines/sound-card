@@ -3,7 +3,23 @@ name: Sound Card CI
 on:
   push:
     branches: [main]
+    paths:
+      - "fab/**"
+      - "firmware/**"
+      - "kicad/**"
+      - "scripts/**"
+      - "shell/**"
+      - ".github/workflows/ci.yml"
+      - "!**/*.md"
   pull_request:
+    paths:
+      - "fab/**"
+      - "firmware/**"
+      - "kicad/**"
+      - "scripts/**"
+      - "shell/**"
+      - ".github/workflows/ci.yml"
+      - "!**/*.md"
   merge_group:
     types: [checks_requested]
   workflow_dispatch:
@@ -60,6 +76,8 @@ jobs:
           readlink common
           readlink scripts
           readlink .deps/common
+          # Split needle so this check cannot match its own workflow text.
+          ! grep -RFn "squirelworks/""international-squirrel-machines" .github/workflows
       - name: Regenerate board in pinned KiCad 8.0.9
         run: |
           set -euo pipefail
